@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Virtual env
+.venv/
+.env
+
+# VSCode
+.vscode/
+
+# Alembic cache
+alembic/__pycache__/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ML artifacts
+apps/api/app/modules/ml/artifacts/*.joblib
+apps/api/app/modules/ml/artifacts/*.json
+
+# Redis dumps
+dump.rdb

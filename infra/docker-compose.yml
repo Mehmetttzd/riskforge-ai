@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: riskforge_postgres
+    environment:
+      POSTGRES_DB: riskforge
+      POSTGRES_USER: riskforge
+      POSTGRES_PASSWORD: riskforge
+    ports:
+      - "5440:5432"
+    volumes:
+      - riskforge_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U riskforge -d riskforge"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7
+    container_name: riskforge_redis
+    ports:
+      - "6381:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - riskforge_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  riskforge_pg:
+  riskforge_redis:
